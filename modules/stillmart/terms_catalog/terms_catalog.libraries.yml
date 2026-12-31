@@ -1,0 +1,18 @@
+portfolio:
+  css:
+    theme:
+      css/portfolio.css: {}
+  js:
+    js/mansonry.js: {}
+    js/portfolio.js: {}
+mansonry:
+  css:
+    theme:
+      css/mansonry.css: {}
+  js:
+    js/mansonry.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/jquery.once

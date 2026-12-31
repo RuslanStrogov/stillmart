@@ -1,0 +1,26 @@
+# stillmart (revived legacy Drupal) — self-hosted on .66
+services:
+  db:
+    image: mariadb:10.4
+    command: --sql-mode="" --character-set-server=utf8 --collation-server=utf8_general_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: revived
+    volumes: [ db:/var/lib/mysql ]
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","localhost","-previved"]
+      interval: 5s
+      retries: 30
+  php:
+    build: ./php
+    image: revived-stillmart:php7.1
+    depends_on: { db: { condition: service_healthy } }
+    volumes: [ ..:/var/www/stillmart ]
+  web:
+    image: nginx:alpine
+    depends_on: [php]
+    ports: [ "127.0.0.1:8091:80" ]
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ..:/var/www/stillmart:ro
+volumes:
+  db:

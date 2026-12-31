@@ -1,0 +1,55 @@
+global-styling:
+  version: 1.x
+  css:
+  # base CSS_BASE = -200
+  # layout  CSS_LAYOUT = -100
+  # component  CSS_COMPONENT = 0;
+  # state CSS_STATE = 100
+  # theme CSS_THEME = 200
+    base:
+      'http://fonts.googleapis.com/css?family=Raleway:400,300,600%7CMontserrat:400,700%7COpen+Sans:400,300,700,800': { type: external }
+      'http://fonts.googleapis.com/css?family=Inconsolata:400,700': { type: external }
+      css/owl.carousel.css: {}
+      #css/bootstrap/css/bootstrap.css: {}
+      #css/fonts/css/font-awesome.css: {}
+      #css/icons/stroke_gap/stroke_gap.css: {}
+    layout:
+      #css/layout.css: {}
+    theme:
+      css/style.css: {}
+      css/elements.css: {}
+      css/ionicons.min.css: {}
+      css/isotope.css: {}
+      css/main.css: {}
+      #css/main-bg.css: {}
+      #css/main-responsive.css: {}
+      css/sidepanel.css: {}
+      css/slimmenu.css: {}
+      css/venobox.css: {}
+  js:
+    js/custom/main.js: {}
+    #js/custom/form-validation.js: {}
+    js/libs/jquery.slimmenu.min.js: {}
+    js/libs/jquery.waypoints.min.js: {}
+    less/less.min.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/jquery.once
+    - core/modernizr
+    - core/drupalSettings
+
+bootstrap-scripts:
+  js:
+    bootstrap/js/affix.js: {}
+    bootstrap/js/alert.js: {}
+    bootstrap/js/button.js: {}
+    bootstrap/js/carousel.js: {}
+    bootstrap/js/collapse.js: {}
+    bootstrap/js/dropdown.js: {}
+    bootstrap/js/modal.js: {}
+    bootstrap/js/tooltip.js: {}
+    bootstrap/js/popover.js: {}
+    bootstrap/js/scrollspy.js: {}
+    bootstrap/js/tab.js: {}
+    bootstrap/js/transition.js: {}

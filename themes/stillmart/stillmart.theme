@@ -1,0 +1,65 @@
+<?php
+/**
+ * @file
+ * Bootstrap sub-theme.
+ *
+ * Place your custom PHP code in this file.
+ */
+
+function stillmart_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  // Add content type suggestions.
+  if ($node = \Drupal::request()->attributes->get('node')) {
+    array_splice($suggestions, 1, 0, 'page__node__' . $node->getType());
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function stillmart_page_attachments_alter(array &$page)
+{
+    $page['#attached']['library'][] = 'stillmart/global-styling';
+}
+
+/**
+ * Implements hook_views_pre_render
+ */
+//function stillmart_views_pre_render(&$view) {
+//
+//  //kint($view);
+//
+//  if($view->name == 'PUT YOUR VIEW NAME HERE') {
+//    if ($searchers = facetapi_get_active_searchers()) {
+//      $terms_title = array();
+//      $searcher = reset($searchers);
+//      $adapter = facetapi_adapter_load($searcher);
+//      foreach ($adapter->getAllActiveItems() as $item) {
+//        $term = taxonomy_term_load($item['value']);
+//        $terms_title[] = $term->name;
+//      }
+//      $view->build_info['title'] = implode($terms_title, ' ');
+//    }
+//  }
+//}
+
+
+//function stillmart_views_query_alter(&$view, &$query) {
+//    global $user;
+//
+//    print_r($view);
+//
+//    dpm($view, __FUNCTION__);
+//    dpm($query, __FUNCTION__);
+//    if ($view->name === 'your_view_machine_name') {
+//        // This will only work as-is if you always have something in the filter by
+//        // default, I guess. This hook runs always so you could just put
+//        // 'test@test.com' as the email to filter by in views and this
+//        // will always override it. I'm sure there is a cleaner way to put
+//        // the filter dynamically at runtime. But i think thats more complex
+//        // php that customizes a view.
+//        //
+//        // The index 2 below is the index of the condition for the email filter.
+//        // Your $query structure may be different in your dpm() of the View $query.
+//        $query->where[1]['conditions'][2]['field']['value'] = $user->email;
+//    }
+//}

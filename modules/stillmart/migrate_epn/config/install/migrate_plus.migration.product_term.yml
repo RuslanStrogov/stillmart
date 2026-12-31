@@ -1,0 +1,17 @@
+id: product_term
+label: Import product terms
+migration_group: epn
+source:
+  plugin: product_term
+  key: upgrade
+destination:
+  plugin: entity:taxonomy_term
+process:
+  name:
+    plugin: explode
+    source: name
+    delimiter: ' '
+    limit: 100
+  vid:
+    plugin: default_value
+    default_value: product_tags

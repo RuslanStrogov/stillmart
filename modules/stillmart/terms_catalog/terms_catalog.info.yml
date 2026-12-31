@@ -1,0 +1,7 @@
+name: Terms Catalog
+type: module
+description: Create custom views with multi term name arguments
+core: 8.x
+package: Stillmart
+dependencies:
+  - views

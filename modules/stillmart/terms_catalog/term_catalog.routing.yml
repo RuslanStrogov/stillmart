@@ -1,0 +1,15 @@
+term_catalog.content:
+  path: '/tags'
+  defaults:
+    _controller: '\Drupal\terms_catalog\Controller\ExampleController::content'
+    #_form: 'Drupal\coffee\Form\CoffeeConfigurationForm'
+    _title: 'Test page'
+  requirements:
+    _permission: 'access content'
+
+#term_catalog.get_data:
+#  path: '/admin/coffee/get-data'
+#  defaults:
+#    _controller: 'Drupal\coffee\Controller\CoffeeController::coffeeData'
+#  requirements:
+#    _permission: 'access coffee'

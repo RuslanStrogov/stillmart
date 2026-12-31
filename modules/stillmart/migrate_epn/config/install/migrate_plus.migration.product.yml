@@ -1,0 +1,20 @@
+id: product
+label: Import products
+migration_group: epn
+source:
+  plugin: product
+  key: upgrade
+destination:
+  plugin: entity:node
+process:
+  type:
+    plugin: default_value
+    default_value: product
+  title: name
+  uid:
+    plugin: default_value
+    default_value: 29
+  field_product_price: price
+  field_product_sku: id
+  field_product_image_url: image_url
+  field_product_tags: tags

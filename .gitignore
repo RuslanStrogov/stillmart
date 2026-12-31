@@ -1,0 +1,5 @@
+tmp/
+sites/default/files/php/
+*.log
+.DS_Store
+.htaccess_bak
